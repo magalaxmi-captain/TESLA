@@ -1,11 +1,115 @@
-<div align="center">
+# Roadster Open World
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+A 3D browser-based open-world driving, flight, and city exploration game inspired by San Andreas, built with Three.js and served via Node.js / Express.
 
-  <h1>Built with AI Studio</h2>
+---
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+## Features
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+- **GTA-Style Open World Island**: Downtown Los Santos grid with Vinewood roundabout, connected coastal & mountain highways (*Great Ocean Hwy*, *Senora Freeway*, *Olympic / Del Perro Fwy*, *Route 68*, *Joshua Rd*), elevated bridges, multi-level flyover interchanges, LSIA airport, port docks, Del Perro pier, Vinewood hills, Sandy Shores, and Paleto Bay.
+- **Navigation & GPS**: Dark vector minimap radar, interactive zoom/pan full-screen pause map with waypoint markers, street/district entry banners, road-following purple GPS pathfinding route, and 3D glowing in-world route chevrons.
+- **Driving, Flight & On-Foot Exploration**: Drive cars and climb slopes/bridges/flyovers, toggle vertical thrust & flight controls, or exit the vehicle (`F`) to explore on foot.
+- **Realistic Collisions & Vehicle Damage**: Swept solid building/bridge/guardrail colliders, mesh deformation on impacts, detachable front/rear bumpers, and progressive glass cracking/shattering.
+- **Living City & Wanted System**: AI traffic obeying traffic signals and curved highways, pedestrians on sidewalks and road shoulders, wanted star levels with pursuing police cruisers, SWAT roadblocks, police helicopter, and EMS ambulance dispatch.
+- **Dynamic Atmosphere**: Daylight cycle (*Dawn*, *Midday*, *Sunset*, *Night*) and weather transitions (*Clear* / *Rain* with wet road reflections).
 
-</div>
+---
+
+## Prerequisites
+
+- **Node.js** `>= 18.0.0` (includes `npm`)
+- Modern WebGL-capable browser (Chrome, Edge, Firefox, Safari)
+- *(Optional)* **Python 3** if using the standalone offline scripts inside `Roadster_Open_World_Unity_Bundle/Roadster_Open_World_Game/`
+
+---
+
+## Setup & Running Locally
+
+1. **Clone the repository**
+   ```bash
+   git clone <your-repo-url>
+   cd <repo-folder>
+   ```
+
+2. **Install dependencies**
+   ```bash
+   npm install
+   ```
+
+3. **Build the static web bundle**
+   ```bash
+   npm run build
+   ```
+   This copies the game files from `Roadster_Open_World_Unity_Bundle/Roadster_Open_World_Game/web` into `Roadster_Open_World_Unity_Bundle/Roadster_Open_World_Game/dist`.
+
+4. **Start the server**
+   ```bash
+   npm start
+   ```
+   Or for development:
+   ```bash
+   npm run dev
+   ```
+
+5. **Open in browser**
+   Visit [http://localhost:3000](http://localhost:3000).
+
+### Environment Variables
+
+| Variable | Default | Description |
+| --- | --- | --- |
+| `PORT` | `3000` | Port for the Express static server (`server.js`) |
+
+---
+
+## Testing & Verification
+
+Run syntax check, gameplay/physics regression suite (54 tests), and GLB character asset verification:
+
+```bash
+npm run lint
+node Roadster_Open_World_Unity_Bundle/Roadster_Open_World_Game/tests/regression.cjs Roadster_Open_World_Unity_Bundle/Roadster_Open_World_Game/dist/index.html 1
+(cd Roadster_Open_World_Unity_Bundle/Roadster_Open_World_Game && node tests/verify-assets.cjs)
+```
+
+---
+
+## Controls
+
+### PC (Keyboard)
+| Key | Action |
+| --- | --- |
+| `Arrow Up` / `Arrow Down` | Accelerate / Brake & Reverse |
+| `Arrow Left` / `Arrow Right` | Steer Left / Right |
+| `W` / `S` | Flight Lift Thrust (`+` / `-`) |
+| `A` / `D` | Flight Yaw Left / Right |
+| `Q` / `E` | Flight Roll (above 20 m) |
+| `F` | Enter / Exit Vehicle |
+| `C` | Switch Camera View |
+| `M` / `P` | Full-Screen Map / Pause Menu |
+| `H` | Autopilot Return Home |
+| `R` | Restart / Recover |
+
+### Mobile (Landscape Touch)
+- Controls auto-detect touch devices (or can be switched manually in **Menu -> Controls**).
+- Use on-screen **GO**, **BRAKE/REVERSE**, **Steer**, and **Lift/Yaw/Roll** buttons; drag anywhere on the viewport to orbit the camera.
+
+---
+
+## Project Structure
+
+```text
+.
+├── package.json                                  # Root Node scripts (dev, start, build, lint)
+├── server.js                                     # Express server serving the web bundle on PORT 3000
+├── README.md                                     # Setup and usage documentation
+└── Roadster_Open_World_Unity_Bundle/
+    ├── README_UNITY.txt                          # Unity starter bundle notes
+    ├── UNITY_SETUP_GUIDE.html                    # Unity integration guide
+    ├── Unity_Starter_Assets/                     # Unity C# scripts & starter files
+    └── Roadster_Open_World_Game/
+        ├── web/                                  # Primary web game source (index.html, assets, vendor)
+        ├── dist/                                 # Built static bundle generated by `npm run build`
+        ├── tests/                                # Automated regression & GLB asset verification tests
+        └── scripts/                              # Standalone local launchers (start.py, .sh, .bat)
+```

@@ -1,0 +1,223 @@
+{
+  "round": "2",
+  "tests": 54,
+  "passed": 54,
+  "results": [
+    {
+      "name": "JavaScript syntax",
+      "status": "PASS"
+    },
+    {
+      "name": "Four missions plus sandbox retained",
+      "status": "PASS"
+    },
+    {
+      "name": "Practice reserve is five tankfuls",
+      "status": "PASS"
+    },
+    {
+      "name": "Free roam unlimited flag",
+      "status": "PASS"
+    },
+    {
+      "name": "Hover objective extended to twenty seconds",
+      "status": "PASS"
+    },
+    {
+      "name": "Lift objective now fifteen metres",
+      "status": "PASS"
+    },
+    {
+      "name": "Soft landing begins at seventy metres",
+      "status": "PASS"
+    },
+    {
+      "name": "Training stays fuelled after original tank endurance",
+      "status": "PASS"
+    },
+    {
+      "name": "Free roam supply persists for ten simulated minutes",
+      "status": "PASS"
+    },
+    {
+      "name": "Normal finite mode still consumes gas",
+      "status": "PASS"
+    },
+    {
+      "name": "High-speed swept collision prevents tunnelling",
+      "status": "PASS"
+    },
+    {
+      "name": "Parallel miss does not collide",
+      "status": "PASS"
+    },
+    {
+      "name": "Reverse direction hits correct face",
+      "status": "PASS"
+    },
+    {
+      "name": "Initial overlap has finite separation",
+      "status": "PASS"
+    },
+    {
+      "name": "Impact stops penetration and records damage",
+      "status": "PASS"
+    },
+    {
+      "name": "Airborne clearance above obstacle remains free",
+      "status": "PASS"
+    },
+    {
+      "name": "Downward roof impact is caught",
+      "status": "PASS"
+    },
+    {
+      "name": "Nose proxy stops before centre reaches wall",
+      "status": "PASS"
+    },
+    {
+      "name": "World hash deterministic",
+      "status": "PASS"
+    },
+    {
+      "name": "city generates meshes and colliders; active counts bounded over 20 km",
+      "status": "PASS"
+    },
+    {
+      "name": "forest generates meshes and colliders; active counts bounded over 20 km",
+      "status": "PASS"
+    },
+    {
+      "name": "desert generates meshes and colliders; active counts bounded over 20 km",
+      "status": "PASS"
+    },
+    {
+      "name": "Callouts capped near thirty updates per second",
+      "status": "PASS"
+    },
+    {
+      "name": "Reflection work skipped while dismantled",
+      "status": "PASS"
+    },
+    {
+      "name": "Free roam bypasses failure boundary",
+      "status": "PASS"
+    },
+    {
+      "name": "Stable numbered label columns",
+      "status": "PASS"
+    },
+    {
+      "name": "Static label layout skips unchanged DOM rebuilds",
+      "status": "PASS"
+    },
+    {
+      "name": "Six soft facade colours and emissive window maps",
+      "status": "PASS"
+    },
+    {
+      "name": "Traffic pool contains 16 vehicles and four model types",
+      "status": "PASS"
+    },
+    {
+      "name": "Sixteen walking people and driver figures exist",
+      "status": "PASS"
+    },
+    {
+      "name": "Traffic moves and has collision boxes",
+      "status": "PASS"
+    },
+    {
+      "name": "Traffic yields to the player ahead",
+      "status": "PASS"
+    },
+    {
+      "name": "City life off removes traffic collision boxes",
+      "status": "PASS"
+    },
+    {
+      "name": "Dismantling hides and pauses city actors",
+      "status": "PASS"
+    },
+    {
+      "name": "Forest has no city traffic",
+      "status": "PASS"
+    },
+    {
+      "name": "Traffic and pedestrian pools stay bounded over 20 km",
+      "status": "PASS"
+    },
+    {
+      "name": "Rain fades in and wets road material",
+      "status": "PASS"
+    },
+    {
+      "name": "Sunny fades out rain and dries road",
+      "status": "PASS"
+    },
+    {
+      "name": "Auto daylight visits all four periods in four minutes",
+      "status": "PASS"
+    },
+    {
+      "name": "Auto weather alternates rain and sun",
+      "status": "PASS"
+    },
+    {
+      "name": "High-speed pedestrian sweep triggers hit and reduces vehicle speed",
+      "status": "PASS"
+    },
+    {
+      "name": "Hit cooldown prevents repeated impact counting",
+      "status": "PASS"
+    },
+    {
+      "name": "Hit reaction recovers to upright",
+      "status": "PASS"
+    },
+    {
+      "name": "Flying over a pedestrian does not hit them",
+      "status": "PASS"
+    },
+    {
+      "name": "Parked player does not trigger impact",
+      "status": "PASS"
+    },
+    {
+      "name": "Sophia stays idle while Nathan walks",
+      "status": "PASS"
+    },
+    {
+      "name": "Touch acceleration and steering work simultaneously",
+      "status": "PASS"
+    },
+    {
+      "name": "Releasing steering preserves held accelerator",
+      "status": "PASS"
+    },
+    {
+      "name": "Opposite pedals neutralize then restore remaining hold",
+      "status": "PASS"
+    },
+    {
+      "name": "Cancelled touch resets its input",
+      "status": "PASS"
+    },
+    {
+      "name": "Lost capture resets its input",
+      "status": "PASS"
+    },
+    {
+      "name": "Two fingers on same button release independently",
+      "status": "PASS"
+    },
+    {
+      "name": "Pause and resize reset all held axes",
+      "status": "PASS"
+    },
+    {
+      "name": "Control detection and explicit overrides",
+      "status": "PASS"
+    }
+  ]
+}

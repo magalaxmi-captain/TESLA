@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roadster Open World — Complete Unity 6 Development &amp; Migration Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Utilitarian · Developer Tutorial · Answer-first hero · Setup -> Package Table -> Asset Import -> System Map -> 6-Week Roadmap -> C# Blueprints -> Sources · Plus Jakarta Sans + IBM Plex Mono · Crisp White #FFFFFF + Cobalt #1E40AF · 0px radius · Hero summary · Inline SVG migration flow & milestone chart */
+:root {
+  --paper: #FFFFFF;
+  --ink: #0F172A;
+  --ink2: #334155;
+  --mute: #475569;
+  --hair: #CBD5E1;
+  --accent: #2563EB;
+  --accent-text: #1E3A8A;
+  --accent-2: #0D9488;
+  --accent-2-text: #115E59;
+  --band: #F1F5F9;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+main {
+  padding: 64px clamp(24px, 9vw, 112px) 88px;
+}
+h1 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(36px, 4.6vw, 54px);
+  font-weight: 800;
+  line-height: 1.14;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  margin: 0 0 18px;
+  text-wrap: balance;
+  max-width: 24ch;
+}
+.deck {
+  font-size: 18px;
+  color: var(--ink2);
+  max-width: 66ch;
+  margin: 0 0 36px;
+}
+.verdict {
+  border-top: 3px solid var(--accent);
+  border-bottom: 1px solid var(--hair);
+  padding: 20px 0;
+  margin: 0 0 56px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 20px 32px;
+}
+.verdict strong {
+  display: block;
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--accent-text);
+  line-height: 1.2;
+  margin-bottom: 4px;
+}
+.verdict span {
+  font-size: 14px;
+  color: var(--ink2);
+}
+.sec {
+  margin-top: 66px;
+  padding-top: 28px;
+  border-top: 1px solid var(--hair);
+}
+h2 {
+  font-size: clamp(24px, 2.8vw, 32px);
+  font-weight: 800;
+  line-height: 1.22;
+  letter-spacing: -0.015em;
+  margin: 0 0 16px;
+  color: var(--ink);
+  text-wrap: balance;
+}
+h3 {
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--accent-text);
+  margin: 28px 0 8px;
+}
+p {
+  margin: 0 0 16px;
+  max-width: 68ch;
+  color: var(--ink2);
+}
+a {
+  color: var(--accent-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+code {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 13.5px;
+  background: #F1F5F9;
+  color: var(--ink);
+  padding: 2px 6px;
+}
+pre {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 13px;
+  line-height: 1.6;
+  background: #0F172A;
+  color: #F8FAFC;
+  padding: 20px 22px;
+  overflow-x: auto;
+  margin: 18px 0 28px;
+  border-left: 4px solid var(--accent);
+}
+pre code {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+  font-size: 13px;
+}
+.split {
+  display: grid;
+  grid-template-columns: minmax(220px, 4fr) minmax(300px, 8fr);
+  gap: 24px 48px;
+  align-items: start;
+}
+@media (max-width: 820px) {
+  .split { grid-template-columns: 1fr; }
+}
+.cols-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px 32px;
+  margin-top: 20px;
+}
+@media (max-width: 820px) {
+  .cols-3 { grid-template-columns: 1fr; }
+}
+.col-item {
+  border-top: 2px solid var(--ink);
+  padding-top: 14px;
+}
+.col-item h3 {
+  margin-top: 0;
+}
+ol.steps, ul.clean {
+  margin: 12px 0 20px;
+  padding-left: 22px;
+  max-width: 68ch;
+  color: var(--ink2);
+}
+ol.steps li, ul.clean li {
+  margin-bottom: 10px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20px 0 28px;
+  font-size: 14.5px;
+}
+th {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12.5px;
+  font-weight: 600;
+  text-align: left;
+  color: var(--ink);
+  border-bottom: 2px solid var(--ink);
+  padding: 10px 12px 10px 0;
+  white-space: nowrap;
+}
+td {
+  border-bottom: 1px solid var(--hair);
+  padding: 12px 12px 12px 0;
+  vertical-align: top;
+  color: var(--ink2);
+}
+td strong { color: var(--ink); }
+.nowrap { white-space: nowrap; }
+figure {
+  margin: 28px 0 36px;
+  padding: 0;
+}
+.fig-title {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 0 0 12px;
+}
+figcaption {
+  font-size: 13px;
+  color: var(--mute);
+  margin-top: 10px;
+}
+.band {
+  background: var(--band);
+  margin: 56px calc(clamp(24px, 9vw, 112px) * -1) 0;
+  padding: 44px clamp(24px, 9vw, 112px);
+  border-top: 1px solid var(--hair);
+  border-bottom: 1px solid var(--hair);
+}
+blockquote {
+  margin: 36px 0;
+  padding: 0 0 0 22px;
+  border-left: 4px solid var(--accent-2);
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--ink);
+  max-width: 58ch;
+}
+</style>
+</head>
+<body>
+<main>
+
+  <h1>Complete Guide to Continuing Your Roadster Open World Game in Unity 6</h1>
+  <p class="deck">A step-by-step roadmap to migrate your Three.js web prototype—including your Nathan and Sophia 3D assets, city roads, vehicles, 129 NPCs, 5-star Police Wanted system, and Ambulance stretcher rescue—into a professional Unity 6 URP project.</p>
+
+  <div class="verdict">
+    <div>
+      <strong>Unity 6 · URP</strong>
+      <span>Best balance of realistic shadows, bloom lighting, wet roads, and PC/Mobile FPS</span>
+    </div>
+    <div>
+      <strong>glTFast 6.x</strong>
+      <span>Directly imports your existing <code>nathan.glb</code> and <code>sophia.glb</code> models with animations</span>
+    </div>
+    <div>
+      <strong>6-Week Plan</strong>
+      <span>Structured order from city setup and driving to Police AI, Ambulance EMS, and final builds</span>
+    </div>
+  </div>
+
+  <figure>
+    <p class="fig-title">Four-stage pipeline from your web prototype ZIP to a native Unity 6 game build</p>
+    <svg viewBox="0 0 720 210" width="100%" role="img" aria-label="Migration flow from Web ZIP to Unity 6 build">
+      <rect x="10" y="40" width="152" height="110" fill="#F1F5F9" stroke="#1E3A8A" stroke-width="2"/>
+      <text x="86" y="76" text-anchor="middle" font-size="15" font-weight="700" fill="#0F172A">1. ZIP Assets</text>
+      <text x="86" y="102" text-anchor="middle" font-size="13" fill="#334155">nathan.glb</text>
+      <text x="86" y="122" text-anchor="middle" font-size="13" fill="#334155">sophia.glb + tex</text>
+
+      <line x1="162" y1="95" x2="196" y2="95" stroke="#2563EB" stroke-width="2.5"/>
+      <polygon points="196,95 186,89 186,101" fill="#2563EB"/>
+
+      <rect x="196" y="40" width="152" height="110" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+      <text x="272" y="76" text-anchor="middle" font-size="15" font-weight="700" fill="#0F172A">2. Unity URP</text>
+      <text x="272" y="102" text-anchor="middle" font-size="13" fill="#334155">glTFast + Input</text>
+      <text x="272" y="122" text-anchor="middle" font-size="13" fill="#334155">Cinemachine</text>
+
+      <line x1="348" y1="95" x2="382" y2="95" stroke="#2563EB" stroke-width="2.5"/>
+      <polygon points="382,95 372,89 372,101" fill="#2563EB"/>
+
+      <rect x="382" y="40" width="152" height="110" fill="#F0FDFA" stroke="#0D9488" stroke-width="2"/>
+      <text x="458" y="76" text-anchor="middle" font-size="15" font-weight="700" fill="#0F172A">3. C# Systems</text>
+      <text x="458" y="102" text-anchor="middle" font-size="13" fill="#334155">WheelCollider</text>
+      <text x="458" y="122" text-anchor="middle" font-size="13" fill="#334155">NavMesh AI + EMS</text>
+
+      <line x1="534" y1="95" x2="568" y2="95" stroke="#0D9488" stroke-width="2.5"/>
+      <polygon points="568,95 558,89 558,101" fill="#0D9488"/>
+
+      <rect x="568" y="40" width="142" height="110" fill="#0F172A" stroke="#0F172A" stroke-width="2"/>
+      <text x="639" y="76" text-anchor="middle" font-size="15" font-weight="700" fill="#FFFFFF">4. Final Build</text>
+      <text x="639" y="102" text-anchor="middle" font-size="13" fill="#CBD5E1">Windows .exe</text>
+      <text x="639" y="122" text-anchor="middle" font-size="13" fill="#CBD5E1">Android .apk</text>
+
+      <text x="10" y="186" font-size="13" fill="#475569">HTML/JS code does not drop directly into Unity—bring over your 3D assets and rebuild each proven gameplay loop in modular C#.</text>
+    </svg>
+    <figcaption>Core architecture: reuse your 3D models and proven game design rules while upgrading physics, rendering, and AI to Unity's native engine.</figcaption>
+  </figure>
+
+  <section class="sec">
+    <div class="split">
+      <div>
+        <h2>Step 1: Create a Clean Unity 6 URP Project</h2>
+      </div>
+      <div>
+        <p>For an open-world city game with dynamic shadows, glowing night headlights, police lightbars, and wet roads, the <strong>Universal Render Pipeline (URP)</strong> is the right choice. It delivers modern lighting and post-processing while staying fast on both mid-range PCs and Android phones (<a href="https://docs.unity3d.com/6000.1/Documentation/Manual/urp/creating-a-new-project-with-urp.html" target="_blank" rel="noopener noreferrer">Unity URP Manual</a>).</p>
+        <ol class="steps">
+          <li>Open <strong>Unity Hub</strong> and select <strong>Projects → New project</strong>.</li>
+          <li>Choose the <strong>Universal 3D</strong> (URP) template (skip HDRP unless targeting high-end desktop GPUs only).</li>
+          <li>Name the project <code>RoadsterOpenWorld</code> and click <strong>Create project</strong>.</li>
+          <li>Inside the <code>Assets</code> folder, create six clean subfolders before importing anything: <code>_Scenes</code>, <code>Models</code>, <code>Materials</code>, <code>Prefabs</code>, <code>Scripts</code>, and <code>Audio</code>.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>Step 2: Install These 5 Free Essential Unity Packages</h2>
+    <p>Open <strong>Window → Package Manager</strong> and install these five official packages first. They replace 70% of the manual math we had to write in JavaScript with production-grade Unity tools.</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Package</th>
+          <th>How to Install</th>
+          <th>Role in Your Open-World Game</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Unity glTFast</strong></td>
+          <td class="nowrap"><code>+ → Add by name → com.unity.cloud.gltfast</code></td>
+          <td>Imports <code>nathan.glb</code> and <code>sophia.glb</code> from your ZIP directly into native Unity prefabs with animations (<a href="https://docs.unity3d.com/Packages/com.unity.cloud.gltfast@5.2/manual/ImportEditor.html" target="_blank" rel="noopener noreferrer">glTFast Docs</a>).</td>
+        </tr>
+        <tr>
+          <td><strong>AI Navigation 2.0</strong></td>
+          <td class="nowrap">Unity Registry → <code>AI Navigation</code></td>
+          <td>Powers <code>NavMeshSurface</code> and <code>NavMeshAgent</code> so pedestrians, police cars, and road-only ambulances pathfind cleanly around buildings (<a href="https://docs.unity3d.com/Packages/com.unity.ai.navigation@2.0/manual/index.html" target="_blank" rel="noopener noreferrer">AI Navigation Docs</a>).</td>
+        </tr>
+        <tr>
+          <td><strong>Input System</strong></td>
+          <td class="nowrap">Unity Registry → <code>Input System</code></td>
+          <td>Unified controls for PC keyboard/mouse cursor aiming, mobile touch buttons, and gamepads.</td>
+        </tr>
+        <tr>
+          <td><strong>Cinemachine</strong></td>
+          <td class="nowrap">Unity Registry → <code>Cinemachine</code></td>
+          <td>Smooth GTA V-style Car Chase Camera, Over-the-Shoulder On-Foot Camera, and First-Person transitions.</td>
+        </tr>
+        <tr>
+          <td><strong>Starter Assets (Third Person)</strong></td>
+          <td class="nowrap">Unity Asset Store (Free)</td>
+          <td>Ready-to-use on-foot <code>CharacterController</code> with walk, sprint, jump, and camera follow (<a href="https://discussions.unity.com/t/starter-assets-third-person-controller-and-netcode-for-gameobjects/899537" target="_blank" rel="noopener noreferrer">Unity Starter Assets</a>).</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="sec">
+    <h2>Step 3: Bring Your Existing 3D Human Assets Into Unity</h2>
+    <p>Unity does not import <code>.glb</code> files natively out of the box, which is why installing <code>com.unity.cloud.gltfast</code> in Step 2 is mandatory before dragging your models in (<a href="https://www.tripo3d.ai/blog/how-to-import-glb-files-into-unity-guide" target="_blank" rel="noopener noreferrer">glTFast Import Guide</a>).</p>
+    <div class="cols-3">
+      <div class="col-item">
+        <h3>1. Copy Your ZIP Assets</h3>
+        <p>Unzip <code>Roadster_Open_World_Realistic_Traffic.zip</code> and drag <code>nathan.glb</code>, <code>sophia.glb</code>, and all four <code>.jpg</code> diffuse/normal textures from <code>dist/assets/humans/</code> into <code>Assets/Models/Humans/</code>.</p>
+      </div>
+      <div class="col-item">
+        <h3>2. Verify URP Materials</h3>
+        <p>Select each imported <code>.glb</code> in the Project window and verify <strong>Import Materials</strong> and <strong>Import Animation</strong> are enabled. If any material renders magenta (pink), run <strong>Edit → Rendering → Materials → Convert Selected Built-in Materials to URP</strong>.</p>
+      </div>
+      <div class="col-item">
+        <h3>3. Build Ragdoll Prefabs</h3>
+        <p>Drag Nathan and Sophia into the Scene, then use <strong>GameObject → 3D Object → Ragdoll…</strong> to bind their bones. Disable ragdoll Rigidbodies while walking and enable them on car or bullet impact for true GTA V physics falls.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>Step 4: Map Every Feature We Built to Its Professional Unity Equivalent</h2>
+    <p>Use this 1-to-1 blueprint to translate every mechanic from your web prototype into clean, modular Unity C# systems.</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Current Prototype Feature</th>
+          <th>Professional Unity 6 Implementation</th>
+          <th>Realism Tip</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Roadster Driving &amp; Visible Damage</strong></td>
+          <td><code>Rigidbody</code> + 4 <code>WheelCollider</code> + <code>ParticleSystem</code> (smoke/sparks)</td>
+          <td>Read <code>collision.relativeVelocity.magnitude</code> in <code>OnCollisionEnter</code> to trigger hood smoke at 25% damage, fire at 80%, and sparks on every scrape.</td>
+        </tr>
+        <tr>
+          <td><strong>Exit / Enter Car (F)</strong></td>
+          <td><code>Starter Assets ThirdPersonController</code> + <code>CinemachineCamera</code></td>
+          <td>Blend seamlessly by toggling camera Priority (Car Cam = 10, On-Foot Cam = 20) just like GTA V.</td>
+        </tr>
+        <tr>
+          <td><strong>Cursor Aiming &amp; Guns</strong></td>
+          <td><code>Camera.ScreenPointToRay</code> + <code>Physics.Raycast</code></td>
+          <td>Fire a ray through the cursor crosshair; on hit, disable the NPC's <code>Animator</code>, activate its Ragdoll, and trigger <code>WantedManager</code>.</td>
+        </tr>
+        <tr>
+          <td><strong>Roads, Zebra Crossings &amp; Parking Gates</strong></td>
+          <td><strong>EasyRoads3D</strong> (Free) or Modular Road Prefabs + <code>BoxCollider (IsTrigger)</code></td>
+          <td>Attach a Trigger zone at each parking gate so both player cars and NPC cars automatically raise the boom barrier via Animator.</td>
+        </tr>
+        <tr>
+          <td><strong>129 NPCs, Traffic &amp; Bus Stands</strong></td>
+          <td><code>NavMeshSurface</code> (Sidewalks/Crosswalks) + Waypoint Graph (Cars/Buses)</td>
+          <td>Place a <code>NavMeshObstacle</code> across each zebra crossing that enables on red pedestrian signals so crowds wait naturally at the curb.</td>
+        </tr>
+        <tr>
+          <td><strong>1★–5★ Police, SWAT, Heli &amp; Gang Standoff</strong></td>
+          <td><code>WantedManager.cs</code> (Singleton) + <code>NavMeshAgent</code></td>
+          <td>Scale spawns cleanly: 1★ = 1 Cruiser, 2★ = 4 Cruisers, 3★ = SWAT Van roadblocks, 4★/5★ = Police Helicopter with a real <code>SpotLight</code>.</td>
+        </tr>
+        <tr>
+          <td><strong>Road-Only Ambulance &amp; Stretcher Team</strong></td>
+          <td><code>NavMeshAgent</code> (Road Area Mask only) + 2 Paramedic Agents</td>
+          <td>Restrict the Ambulance's Area Mask to <strong>Road</strong> so it weaves smoothly through traffic and never cuts across buildings.</td>
+        </tr>
+        <tr>
+          <td><strong>GTA V Radar Minimap</strong></td>
+          <td>Top-down <code>Orthographic Camera</code> → <code>RenderTexture</code> → UI <code>RawImage</code></td>
+          <td>Place colored icon quads on a dedicated <code>Minimap</code> layer above vehicles, police, gangs, and ambulances for a live rotating radar.</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="sec">
+    <h2>Step 5: Build in This 6-Week Order to Avoid Getting Overwhelmed</h2>
+    <p>Build and play-test one self-contained milestone per week, saving each finished system as a Unity Prefab before moving to the next.</p>
+    <figure>
+      <p class="fig-title">Six-week production sequence from URP city setup to Police, Ambulance AI, and final build</p>
+      <svg viewBox="0 0 700 340" width="100%" role="img" aria-label="Six-week Unity development roadmap timeline">
+        <line x1="145" y1="30" x2="145" y2="305" stroke="#CBD5E1" stroke-width="1"/>
+        <line x1="235" y1="30" x2="235" y2="305" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="3,4"/>
+        <line x1="325" y1="30" x2="325" y2="305" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="3,4"/>
+        <line x1="415" y1="30" x2="415" y2="305" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="3,4"/>
+        <line x1="505" y1="30" x2="505" y2="305" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="3,4"/>
+        <line x1="595" y1="30" x2="595" y2="305" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="3,4"/>
+
+        <text x="190" y="22" text-anchor="middle" font-size="13" fill="#475569">Week 1</text>
+        <text x="280" y="22" text-anchor="middle" font-size="13" fill="#475569">Week 2</text>
+        <text x="370" y="22" text-anchor="middle" font-size="13" fill="#475569">Week 3</text>
+        <text x="460" y="22" text-anchor="middle" font-size="13" fill="#475569">Week 4</text>
+        <text x="550" y="22" text-anchor="middle" font-size="13" fill="#475569">Week 5</text>
+        <text x="640" y="22" text-anchor="middle" font-size="13" fill="#475569">Week 6</text>
+
+        <text x="135" y="64" text-anchor="end" font-size="14" font-weight="600" fill="#0F172A">City &amp; URP</text>
+        <rect x="145" y="45" width="110" height="28" fill="#1E3A8A"/>
+        <text x="265" y="64" font-size="13" fill="#334155">Roads, buildings, PBR shadows</text>
+
+        <text x="135" y="110" text-anchor="end" font-size="14" font-weight="600" fill="#0F172A">Car + Exit/Enter</text>
+        <rect x="235" y="91" width="110" height="28" fill="#2563EB"/>
+        <text x="355" y="110" font-size="13" fill="#334155">WheelCollider + Cinemachine</text>
+
+        <text x="135" y="156" text-anchor="end" font-size="14" font-weight="600" fill="#0F172A">On-Foot &amp; Guns</text>
+        <rect x="325" y="137" width="110" height="28" fill="#0D9488"/>
+        <text x="445" y="156" font-size="13" fill="#334155">Cursor Aim, weapons, Ragdoll</text>
+
+        <text x="135" y="202" text-anchor="end" font-size="14" font-weight="600" fill="#0F172A">Traffic &amp; NPCs</text>
+        <rect x="415" y="183" width="110" height="28" fill="#0F766E"/>
+        <text x="535" y="202" font-size="13" fill="#334155">NavMesh, signals, bus stands</text>
+
+        <text x="135" y="248" text-anchor="end" font-size="14" font-weight="600" fill="#0F172A">Police &amp; Gangs</text>
+        <rect x="505" y="229" width="100" height="28" fill="#B91C1C"/>
+        <text x="613" y="248" font-size="13" fill="#334155">1★–5★, SWAT, Heli</text>
+
+        <text x="135" y="294" text-anchor="end" font-size="14" font-weight="600" fill="#0F172A">EMS &amp; Export</text>
+        <rect x="585" y="275" width="100" height="28" fill="#0F172A"/>
+        <text x="145" y="330" font-size="13" fill="#475569">Ambulance stretcher rescue, minimap, audio polish, and Windows/Android export.</text>
+      </svg>
+      <figcaption>Test each week's prefabs inside a small sandbox scene before expanding the full city map.</figcaption>
+    </figure>
+  </section>
+
+  <section class="band">
+    <h2>Step 6: Two Day-1 Starter C# Scripts to Get Moving Immediately</h2>
+    <p>Create these two scripts inside <code>Assets/Scripts/</code> to get your GTA V-style car Exit/Enter toggle (<code>F</code>) and 5-star Wanted spawner running on day one.</p>
+
+    <h3>1. VehicleEnterExit.cs — Seamless Car Exit &amp; Re-Entry (F Key)</h3>
+    <pre><code>using UnityEngine;
+
+public class VehicleEnterExit : MonoBehaviour
+{
+    public GameObject playerOnFoot;
+    public MonoBehaviour carController;
+    public Transform exitPoint;
+    public GameObject carCamera;
+    public GameObject playerCamera;
+    public float enterRange = 4.5f;
+
+    private bool inCar = true;
+
+    void Update()
+    {
+        if (!Input.GetKeyDown(KeyCode.F)) return;
+
+        if (inCar)
+        {
+            inCar = false;
+            playerOnFoot.transform.position = exitPoint.position;
+            playerOnFoot.SetActive(true);
+            carController.enabled = false;
+            carCamera.SetActive(false);
+            playerCamera.SetActive(true);
+        }
+        else if (Vector3.Distance(playerOnFoot.transform.position, transform.position) &lt;= enterRange)
+        {
+            inCar = true;
+            playerOnFoot.SetActive(false);
+            carController.enabled = true;
+            playerCamera.SetActive(false);
+            carCamera.SetActive(true);
+        }
+    }
+}</code></pre>
+
+    <h3>2. WantedManager.cs — 1★ to 5★ Escalation &amp; Unit Spawner</h3>
+    <pre><code>using UnityEngine;
+
+public class WantedManager : MonoBehaviour
+{
+    public static WantedManager Instance;
+    public int wantedStars = 0;
+    public float evadeTimer = 0f;
+    public GameObject policeCarPrefab, swatVanPrefab, heliPrefab;
+
+    void Awake() =&gt; Instance = this;
+
+    public void AddWantedStar()
+    {
+        wantedStars = Mathf.Clamp(wantedStars + 1, 0, 5);
+        evadeTimer = 0f;
+        SpawnUnitsForStar(wantedStars);
+    }
+
+    void SpawnUnitsForStar(int stars)
+    {
+        if (stars == 1) Instantiate(policeCarPrefab);
+        else if (stars == 2) { Instantiate(policeCarPrefab); Instantiate(policeCarPrefab); }
+        else if (stars == 3) Instantiate(swatVanPrefab);
+        else if (stars &gt;= 4) Instantiate(heliPrefab);
+    }
+}</code></pre>
+  </section>
+
+  <blockquote>
+    “Pair your imported Nathan and Sophia GLB models with free Unity Asset Store modular city kits and Mixamo animations, and you can build a playable PC and Android open-world GTA-style prototype within a single month.”
+  </blockquote>
+
+  <section class="sec">
+    <h2>Official Documentation &amp; References</h2>
+    <ol class="steps">
+      <li><a href="https://docs.unity3d.com/6000.1/Documentation/Manual/urp/creating-a-new-project-with-urp.html" target="_blank" rel="noopener noreferrer">Unity 6 User Manual — Create a new project that uses URP</a></li>
+      <li><a href="https://docs.unity3d.com/Packages/com.unity.cloud.gltfast@5.2/manual/ImportEditor.html" target="_blank" rel="noopener noreferrer">Unity glTFast Official Documentation — Editor Import (.glb / .gltf)</a></li>
+      <li><a href="https://docs.unity3d.com/Packages/com.unity.ai.navigation@2.0/manual/index.html" target="_blank" rel="noopener noreferrer">Unity AI Navigation 2.0 Manual — NavMesh Surface, Agents &amp; Obstacles</a></li>
+      <li><a href="https://unity.com/resources/ai-navigation-video-tutorial-series" target="_blank" rel="noopener noreferrer">Unity Official Video Series — AI Navigation 2.0 in Unity 6</a></li>
+      <li><a href="https://www.tripo3d.ai/blog/how-to-import-glb-files-into-unity-guide" target="_blank" rel="noopener noreferrer">How to Import GLB Files into Unity with glTFast (Step-by-Step Guide)</a></li>
+    </ol>
+  </section>
+
+</main>
+</body>
+</html>

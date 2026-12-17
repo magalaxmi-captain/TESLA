@@ -1,0 +1,33 @@
+{
+  "passed": 2,
+  "results": [
+    {
+      "name": "nathan",
+      "status": "PASS",
+      "triangles": 21506,
+      "animationSeconds": 2.200000047683716,
+      "checks": [
+        "skin clone independence",
+        "finite animated vertices",
+        "upright human scale",
+        "no forward root drift",
+        "animation changes pose",
+        "diffuse and normal textures present"
+      ]
+    },
+    {
+      "name": "sophia",
+      "status": "PASS",
+      "triangles": 16475,
+      "animationSeconds": 20.366666793823242,
+      "checks": [
+        "skin clone independence",
+        "finite animated vertices",
+        "upright human scale",
+        "no forward root drift",
+        "animation changes pose",
+        "diffuse and normal textures present"
+      ]
+    }
+  ]
+}
